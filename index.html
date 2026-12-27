@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EbraNexa - Digital Store</title>
+
+<style>
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+  font-family: Arial, sans-serif;
+
+}
+
+body {
+
+  background: #f5f8ff;
+
+  color: #17233c;
+
+}
+
+header {
+
+  background: white;
+
+  padding: 18px 5%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  box-shadow: 0 2px 12px #00000010;
+
+}
+
+.logo {
+
+  font-size: 27px;
+
+  font-weight: bold;
+
+  color: #1264e8;
+
+}
+
+.logo span {
+
+  color: #ff8b22;
+
+}
+
+nav a {
+
+  text-decoration: none;
+
+  margin-left: 15px;
+
+  color: #17233c;
+
+  font-weight: bold;
+
+}
+
+.hero {
+
+  margin: 25px 5%;
+
+  padding: 45px 25px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(120deg,#0756d9,#13a6ed);
+
+  color: white;
+
+  text-align: center;
+
+}
+
+.hero h1 {
+
+  font-size: 32px;
+
+  margin-bottom: 15px;
+
+}
+
+.hero p {
+
+  font-size: 16px;
+
+  line-height: 1.7;
+
+}
+
+.search {
+
+  margin: 25px 5%;
+
+}
+
+.search input {
+
+  width: 100%;
+
+  padding: 16px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 12px;
+
+  font-size: 16px;
+
+}
+
+.categories {
+
+  display: flex;
+
+  gap: 10px;
+
+  overflow-x: auto;
+
+  padding: 10px 5%;
+
+}
+
+.categories button {
+
+  border: none;
+
+  padding: 12px 20px;
+
+  background: white;
+
+  border-radius: 25px;
+
+  white-space: nowrap;
+
+  font-weight: bold;
+
+  color: #1264e8;
+
+}
+
+.categories button.active {
+
+  background: #1264e8;
+
+  color: white;
+
+}
+
+.section-title {
+
+  margin: 30px 5% 20px;
+
+  font-size: 23px;
+
+}
+
+.products {
+
+  display: grid;
+
+  grid-template-columns: repeat(2,1fr);
+
+  gap: 15px;
+
+  padding: 0 5% 40px;
+
+}
+
+.card {
+
+  background: white;
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  box-shadow: 0 3px 12px #00000010;
+
+  padding-bottom: 15px;
+
+  text-align: center;
+
+}
+
+.product-image {
+
+  height: 125px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: #e8f2ff;
+
+  font-size: 55px;
+
+}
+
+.card h3 {
+
+  margin: 13px 5px 8px;
+
+  font-size: 16px;
+
+}
+
+.price {
+
+  color: #087aef;
+
+  font-size: 19px;
+
+  font-weight: bold;
+
+  margin-bottom: 12px;
+
+}
+
+.buy {
+
+  background: #1264e8;
+
+  color: white;
+
+  border: none;
+
+  padding: 11px 20px;
+
+  border-radius: 9px;
+
+  font-weight: bold;
+
+}
+
+footer {
+
+  background: #101d35;
+
+  color: white;
+
+  text-align: center;
+
+  padding: 30px 15px;
+
+  line-height: 2;
+
+}
+
+footer p {
+
+  color: #bdc9dc;
+
+  font-size: 14px;
+
+}
+
+.support {
+
+  position: fixed;
+
+  bottom: 20px;
+
+  right: 15px;
+
+  background: #08a85a;
+
+  color: white;
+
+  padding: 14px 18px;
+
+  border-radius: 30px;
+
+  text-decoration: none;
+
+  font-weight: bold;
+
+}
+
+@media(max-width:380px) {
+
+  .products {
+
+    gap: 10px;
+
+  }
+
+  .card h3 {
+
+    font-size: 14px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">Ebra<span>Nexa</span></div>
+
+  <nav>
+
+    <a href="#home">Home</a>
+
+    <a href="#products">Products</a>
+
+  </nav>
+
+</header>
+
+<section class="hero" id="home">
+
+  <h1>Welcome to EbraNexa</h1>
+
+  <p>
+
+    Your Digital World, Made Simple.<br>
+
+    সহজ প্রযুক্তি, স্মার্ট সমাধান এবং বিশ্বস্ত সেবা।
+
+  </p>
+
+</section>
+
+<div class="search">
+
+  <input type="text" id="search"
+
+  placeholder="Search your favourite products..."
+
+  oninput="searchProducts()">
+
+</div>
+
+<div class="categories">
+
+  <button class="active" onclick="filter('All',this)">All</button>
+
+  <button onclick="filter('AI',this)">AI Tools</button>
+
+  <button onclick="filter('Entertainment',this)">Entertainment</button>
+
+  <button onclick="filter('Software',this)">Software</button>
+
+  <button onclick="filter('Design',this)">Design</button>
+
+</div>
+
+<h2 class="section-title" id="products">
+
+  Explore Our Products
+
+</h2>
+
+<div class="products" id="productList">
+
+  <div class="card" data-category="AI">
+
+    <div class="product-image">🤖</div>
+
+    <h3>AI Tools</h3>
+
+    <div class="price">৳199</div>
+
+    <button class="buy" onclick="buy('AI Tools')">Buy Now</button>
+
+  </div>
+
+  <div class="card" data-category="Entertainment">
+
+    <div class="product-image">🎬</div>
+
+    <h3>Entertainment</h3>
+
+    <div class="price">৳149</div>
+
+    <button class="buy" onclick="buy('Entertainment')">Buy Now</button>
+
+  </div>
+
+  <div class="card" data-category="Software">
+
+    <div class="product-image">💻</div>
+
+    <h3>Software Pro</h3>
+
+    <div class="price">৳249</div>
+
+    <button class="buy" onclick="buy('Software Pro')">Buy Now</button>
+
+  </div>
+
+  <div class="card" data-category="Design">
+
+    <div class="product-image">🎨</div>
+
+    <h3>Design Tools</h3>
+
+    <div class="price">৳199</div>
+
+    <button class="buy" onclick="buy('Design Tools')">Buy Now</button>
+
+  </div>
+
+  <div class="card" data-category="AI">
+
+    <div class="product-image">✨</div>
+
+    <h3>Premium AI</h3>
+
+    <div class="price">৳299</div>
+
+    <button class="buy" onclick="buy('Premium AI')">Buy Now</button>
+
+  </div>
+
+  <div class="card" data-category="Entertainment">
+
+    <div class="product-image">📺</div>
+
+    <h3>Video Subscription</h3>
+
+    <div class="price">৳199</div>
+
+    <button class="buy" onclick="buy('Video Subscription')">Buy Now</button>
+
+  </div>
+
+</div>
+
+<footer>
+
+  <h2>EbraNexa</h2>
+
+  <p>Your Digital World, Made Simple.</p>
+
+  <p>About Us | Contact | Privacy Policy</p>
+
+  <p>© 2026 EbraNexa. All Rights Reserved.</p>
+
+</footer>
+
+<a class="support"
+
+href="https://wa.me/8801XXXXXXXXX">
+
+  WhatsApp Support
+
+</a>
+
+<script>
+
+function filter(category,button) {
+
+  document.querySelectorAll('.categories button')
+
+  .forEach(b=>b.classList.remove('active'));
+
+  button.classList.add('active');
+
+  document.querySelectorAll('.card').forEach(card=>{
+
+    card.style.display =
+
+    category==='All' || card.dataset.category===category
+
+    ? '' : 'none';
+
+  });
+
+}
+
+function searchProducts() {
+
+  let value=document.getElementById('search')
+
+  .value.toLowerCase();
+
+  document.querySelectorAll('.card').forEach(card=>{
+
+    card.style.display =
+
+    card.innerText.toLowerCase().includes(value)
+
+    ? '' : 'none';
+
+  });
+
+}
+
+function buy(product) {
+
+  alert('Welcome to EbraNexa!\\n\\nYou selected: '+product+
+
+  '\\n\\nPlease contact our support to complete your order.');
+
+}
+
+</script>
+
+</body>
+
+</html>
