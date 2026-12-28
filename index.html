@@ -514,12 +514,11 @@ function searchProducts() {
 
 }
 
-function buy(product) {
-
-  alert('Welcome to EbraNexa!\\n\\nYou selected: '+product+
-
-  '\\n\\nPlease contact our support to complete your order.');
-
+  function buy(product) {
+    const phone = "8801870871074";
+    const message = `Hello EbraNexa Support, I want to order: ${product}. Please share payment details.`;
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank");
 }
 
 </script>
